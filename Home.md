@@ -1,6 +1,8 @@
 # Introduction
 
-Padrone is a HTTP web server that tracks running hosts and the clients that are playing on those hosts. It handles authentication of Itch.io, Steam, and Oculus. To make use of Padrone for your own game you have to setup your own Padrone server and learn how to communicate with it from your game. This article will explain how to use the Padrone HTTP API.
+Padrone is a HTTP web server that tracks running hosts and the clients that are playing on those hosts. It handles authentication of Itch.io, Steam, and Oculus accounts and allows players of these different platforms to play with one another.
+
+To make use of Padrone for your own game you have to setup your own Padrone server and learn how to communicate with it from your game. This article will explain how to use the Padrone HTTP API.
 
 # Authentication
 
@@ -16,7 +18,7 @@ All Auth header strings should be base64 encoded.
 An example auth header looks like this:
 `oculus:1013516932049277,h23OtmpjntSs1rIczq4ovFdWd57xWARXxLyXGtSSBk15vthjfacZRHFs6VIQIQVZ`
 
-Once authenticated Padrone caches the result of the authentication such that it does not have to make a third-party API for each request. It's a good idea **not** to renew an auth ticket/nonce for each request because otherwise Padrone can't cache anything.
+Once authenticated Padrone caches the result of the authentication such that it does not have to make a third-party API call for each request. It's a good idea **not** to renew an auth ticket/nonce for each request because otherwise Padrone can't cache anything.
 
 # The API
 
