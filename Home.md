@@ -6,17 +6,17 @@ To make use of Padrone for your own game you have to setup your own Padrone serv
 
 # Authentication
 
-Each request in Padrone has to be authorized, which means that to host or join a game you have to have a valid Steam, Itch.io, or Oculus account and own the game on that specific platform. To add these credentials to a request Padrone requires you to add a `X-Padrone-Auth` header to the request with the following data:
+Each request in Padrone has to be authorized, which means that to host or join a game a player has to have a valid Steam, Itch.io, or Oculus account and own the game on that specific platform. To add these credentials to a request Padrone requires you to add a `X-Padrone-Auth` header with the following data:
 
 - `steam:` A hex string of the Steam auth ticket obtained through the Steam API in your game.
 - `itch.apikey:` an API key obtained from the `ITCHIO_API_KEY` environment variable. See: https://itch.io/docs/itch/integrating/manifest.html for further details
 - `itch.downloadkey:` a user's download key
 - `oculus:` a user id then `,` and then a nonce obtained by the Oculus API
 
-All Auth header strings should be base64 encoded.
-
 An example auth header looks like this:
 `oculus:1013516932049277,h23OtmpjntSs1rIczq4ovFdWd57xWARXxLyXGtSSBk15vthjfacZRHFs6VIQIQVZ`
+
+All header strings should be base64 encoded.
 
 Once authenticated Padrone caches the result of the authentication such that it does not have to make a third-party API call for each request. It's a good idea **not** to renew an auth ticket/nonce for each request because otherwise Padrone can't cache anything.
 
@@ -55,7 +55,7 @@ POST app/unregister-host
 
 *Input (JSON):*
 ```
-{internal: "127.0.0.1:8000", external: "127.0.0.1:8000"}
+{externalEndpoint: "127.0.0.1:8000"}
 ```
 
 *Output:*
