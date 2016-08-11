@@ -6,7 +6,7 @@ To make use of Padrone for your own game you have to setup your own Padrone serv
 
 # Authentication
 
-Each request in Padrone has to be authorized, which means that to host or join a game a player has to have a valid Steam, Itch.io, or Oculus account and own the game on that specific platform. To add these credentials to a request Padrone requires you to add a `X-Padrone-Auth` header with the following data:
+Each request in Padrone has to be authenticated, which means that to host or join a game a player has to have a valid Steam, Itch.io, or Oculus account and own the game on that specific platform. To add these credentials to a request Padrone requires you to add a `X-Padrone-Auth` header with the following data:
 
 - `steam:` A hex string of the Steam auth ticket obtained through the Steam API in your game.
 - `itch.apikey:` an API key obtained from the `ITCHIO_API_KEY` environment variable. See: https://itch.io/docs/itch/integrating/manifest.html for further details
