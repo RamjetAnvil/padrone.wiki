@@ -27,7 +27,7 @@ Registers a host under the account provided in the auth header. If there is alre
 
 *Endpoint:*
 ```
-POST app/register-host
+POST /app/register-host
 ```
 
 *Input (JSON):*
@@ -50,7 +50,7 @@ Unregisters a host
 
 *Endpoint:*
 ```
-POST app/unregister-host
+POST /app/unregister-host
 ```
 
 *Input (JSON):*
@@ -69,7 +69,7 @@ Pings a host to indicate that it's still up and running. Also provides data on w
 
 *Endpoint:*
 ```
-POST app/ping
+POST /app/ping
 ```
 
 *Input (JSON):*
@@ -89,7 +89,7 @@ Allows clients to join a host and provides them with a `sessionId` and a `secret
 
 *Endpoint:*
 ```
-POST app/join
+POST /app/join
 ```
 
 *Input (JSON):*
@@ -114,7 +114,7 @@ Leave the host that the player is currently registered at.
 
 *Endpoint:*
 ```
-POST app/leave
+POST /app/leave
 ```
 
 *No input*
@@ -160,7 +160,7 @@ Allows the host to validate that a client has indeed called `app/join` on this h
 
 *Endpoint:*
 ```
-GET app/player-info
+GET /app/player-info
 ```
 
 *Parameters*:
